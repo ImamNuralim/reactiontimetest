@@ -3,154 +3,181 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>reactimetestihsan · Pendeteksi Kelelahan Kerja</title>
-    <link rel="stylesheet" href="css/style.css" />
+    <title>reactimetestihsan · Tes waktu reaksi untuk mendeteksi kelelahan kerja</title>
+    <meta name="description" content="Tes waktu reaksi 20 percobaan untuk mengenali tanda kelelahan kerja, dengan dashboard pemantauan untuk admin." />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400..800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="/css/style.css" />
+    <link rel="stylesheet" href="/css/home.css" />
     <link href="https://cdn.jsdelivr.net/npm/remixicon@2.5.0/fonts/remixicon.css" rel="stylesheet" />
+    <!-- Animasi masuk hanya aktif kalau JavaScript berjalan -->
+    <script>document.documentElement.classList.add('js');</script>
   </head>
-  <body>
-    <header class="topbar">
-      <a href="./" class="brand"><span class="brand-mark"><i class="ri-pulse-line"></i></span>reactimetestihsan</a>
-      <nav class="nav-links">
-        <a href="#tentang">Tentang</a>
-        <a href="#cara-kerja">Cara kerja</a>
-        <a href="#kategori">Kategori</a>
-        <a href="dashboard/" class="btn btn-small">Buka Dashboard</a>
-      </nav>
+  <body class="home">
+    <header class="topbar" id="topbar">
+      <div class="container">
+        <a href="/" class="brand"><span class="brand-mark"><i class="ri-pulse-line"></i></span>reactimetestihsan</a>
+        <nav class="nav-links" aria-label="Menu utama">
+          <a href="#fokus">Kenapa reaksi</a>
+          <a href="#skor">Arti skor</a>
+          <a href="#cara-kerja">Cara kerja</a>
+          <a href="#dashboard">Dashboard</a>
+        </nav>
+        <a href="/dashboard" class="btn btn-primary">Masuk</a>
+      </div>
     </header>
 
-    <!-- HERO -->
-    <section class="hero">
-      <div class="hero-bg" aria-hidden="true"><img src="img/lelah.jpg" alt="" /></div>
-      <div class="container hero-inner">
-        <span class="eyebrow">Prototype · Keselamatan kerja</span>
-        <h1>Kenali kelelahan kerja <span>sebelum berisiko.</span></h1>
-        <p class="lead">
-          reactimetestihsan mengukur waktu reaksi pekerja lewat tes singkat 20 percobaan, lalu memberi
-          kategori kelelahan dan saran tindak lanjut. Supervisor bisa memantau hasilnya langsung dari dashboard.
-        </p>
-        <div class="cta">
-          <a href="dashboard/#admin" class="btn btn-primary"><i class="ri-dashboard-line"></i> Buka Dashboard</a>
-          <a href="dashboard/#pekerja" class="btn btn-ghost"><i class="ri-cursor-line"></i> Coba sebagai pekerja</a>
-        </div>
-      </div>
-    </section>
-
-    <!-- TENTANG -->
-    <section id="tentang" class="section">
-      <div class="container">
-        <div class="section-head">
-          <h2>Kenapa ini penting</h2>
-          <p>Kelelahan sering tidak disadari, padahal ia menurunkan fokus dan memperlambat reaksi.</p>
-        </div>
-        <div class="feature-grid">
-          <article class="feature">
-            <i class="ri-eye-off-line"></i>
-            <h3>Sering tidak disadari</h3>
-            <p>Pekerja merasa "masih oke" padahal kemampuan reaksinya sudah turun.</p>
-          </article>
-          <article class="feature">
-            <i class="ri-flashlight-line"></i>
-            <h3>Reaksi jadi tolok ukur</h3>
-            <p>Waktu reaksi adalah indikator sederhana dan objektif untuk melihat kondisi fokus saat ini.</p>
-          </article>
-          <article class="feature">
-            <i class="ri-shield-check-line"></i>
-            <h3>Deteksi dini</h3>
-            <p>Hasil membantu supervisor memutuskan rotasi atau istirahat sebelum terjadi kecelakaan.</p>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- CARA KERJA -->
-    <section id="cara-kerja" class="section section-alt">
-      <div class="container">
-        <div class="section-head">
-          <h2>Cara kerja</h2>
-          <p>Empat langkah dari tes sampai kesimpulan.</p>
-        </div>
-        <ol class="steps">
-          <li><span>1</span><h3>Pilih nama</h3><p>Pekerja memilih namanya di tab Pekerja.</p></li>
-          <li><span>2</span><h3>Tunggu hijau</h3><p>Area berwarna merah. Klik secepat mungkin saat berubah hijau.</p></li>
-          <li><span>3</span><h3>20 percobaan</h3><p>5 percobaan pertama adalah latihan dan tidak dihitung.</p></li>
-          <li><span>4</span><h3>Kesimpulan</h3><p>Sistem menghitung rata-rata dan kategori. Admin langsung melihat hasilnya.</p></li>
-        </ol>
-      </div>
-    </section>
-
-    <!-- PERAN -->
-    <section class="section">
-      <div class="container">
-        <div class="section-head">
-          <h2>Dua peran di dashboard</h2>
-          <p>Prototype ini belum memakai login. Peran dipilih langsung lewat tab di dashboard.</p>
-        </div>
-        <div class="role-grid">
-          <article class="role-card">
-            <span class="role-icon"><i class="ri-user-3-line"></i></span>
-            <h3>Pekerja</h3>
-            <ul>
-              <li>Memilih nama dan menjalankan tes waktu reaksi</li>
-              <li>Melihat hasil dan saran setelah tes selesai</li>
-            </ul>
-          </article>
-          <article class="role-card">
-            <span class="role-icon"><i class="ri-admin-line"></i></span>
-            <h3>Admin</h3>
-            <ul>
-              <li>Memantau status tes seluruh pekerja</li>
-              <li>Preview waktu reaksi, kesimpulan, dan riwayat per pekerja</li>
-            </ul>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- KATEGORI -->
-    <section id="kategori" class="section section-alt">
-      <div class="container">
-        <div class="section-head">
-          <h2>Kategori hasil</h2>
-          <p>Berdasarkan rata-rata waktu reaksi dari 15 percobaan yang dihitung.</p>
-        </div>
-        <div class="table-wrap card">
-          <table class="table">
-            <thead>
-              <tr><th>Kategori</th><th>Rata-rata waktu reaksi</th><th>Arti</th></tr>
-            </thead>
-            <tbody>
-              <tr><td><span class="badge normal">Normal</span></td><td>150–240 ms</td><td>Kondisi reaksi baik</td></tr>
-              <tr><td><span class="badge ringan">Kelelahan Ringan</span></td><td>241–410 ms</td><td>Tanda awal kelelahan</td></tr>
-              <tr><td><span class="badge sedang">Kelelahan Sedang</span></td><td>411–580 ms</td><td>Fokus mulai terpengaruh</td></tr>
-              <tr><td><span class="badge berat">Kelelahan Berat</span></td><td>&gt; 580 ms</td><td>Risiko kecelakaan meningkat</td></tr>
-            </tbody>
-          </table>
-        </div>
-      </div>
-    </section>
-
-    <!-- CATATAN -->
-    <section class="section">
-      <div class="container">
-        <div class="note-box">
-          <i class="ri-information-line"></i>
+    <main>
+      <!-- ===== HERO ===== -->
+      <section class="hero">
+        <div class="container hero-grid">
           <div>
-            <h3>Catatan prototype</h3>
-            <p>
-              Data pekerja masih dummy dan disimpan di browser. Tidak ada login.
-              Hasil tes ini adalah skrining sederhana, <strong>bukan diagnosis medis</strong>.
-              Ambang kategori perlu divalidasi sebelum dipakai untuk keputusan kerja.
+            <h1>Ukur kelelahan kerja dari kecepatan reaksi</h1>
+            <p class="lead">
+              Pekerja mengerjakan tes singkat di HP atau komputer. Admin langsung melihat
+              siapa yang reaksinya melambat dan perlu istirahat.
             </p>
+            <div class="cta">
+              <a href="/dashboard" class="btn btn-primary">Masuk ke dashboard</a>
+              <a href="#cara-kerja" class="btn btn-ghost">Lihat cara kerja</a>
+            </div>
+          </div>
+
+          <div class="eye" id="eye">
+            <svg viewBox="0 0 480 480" aria-hidden="true">
+              <defs><clipPath id="eyeClip"><path id="eyeShape" d="M92 240 Q240 92 388 240 Q240 372 92 240 Z" /></clipPath></defs>
+              <circle class="eye-bg" cx="240" cy="240" r="186" />
+              <circle class="eye-ripple" id="eyeRipple" cx="240" cy="240" r="186" />
+              <g id="eyeDial"></g>
+              <g clip-path="url(#eyeClip)">
+                <rect x="60" y="60" width="360" height="360" fill="#fff" />
+                <g id="eyeIris">
+                  <circle cx="240" cy="236" r="64" fill="#1d4ed8" />
+                  <circle cx="240" cy="236" r="55" fill="#3b82f6" />
+                  <g id="eyeFibers"></g>
+                  <circle id="eyePupil" cx="240" cy="236" r="26" fill="#0f172a" />
+                  <circle cx="261" cy="214" r="10" fill="#fff" />
+                  <circle cx="222" cy="256" r="4.5" fill="#fff" opacity="0.7" />
+                </g>
+                <path class="eye-shade" id="eyeShade" d="M92 240 Q240 92 388 240" />
+              </g>
+              <path class="eye-lower" id="eyeLower" d="M92 240 Q240 372 388 240" />
+              <path class="eye-upper" id="eyeUpper" d="M92 240 Q240 92 388 240" />
+              <path class="eye-crease" id="eyeCrease" d="M112 196 Q240 62 368 196" />
+              <g class="eye-frame" id="eyeFrame">
+                <path d="M62 138 V92 Q62 76 78 76 H124" /><path d="M356 76 H402 Q418 76 418 92 V138" />
+                <path d="M62 342 V388 Q62 404 78 404 H124" /><path d="M356 404 H402 Q418 404 418 388 V342" />
+              </g>
+            </svg>
+            <button type="button" id="eyeToggle" aria-label="Jeda animasi"><i class="ri-pause-line"></i></button>
           </div>
         </div>
-      </div>
-    </section>
+      </section>
+
+      <!-- ===== FOKUS ===== -->
+      <section class="section" id="fokus">
+        <div class="container focus-grid">
+          <figure class="focus-photo reveal">
+            <img src="/img/pekerja-lelah.jpg" width="1100" height="1100" loading="lazy" alt="Pekerja berhelm kuning menopang pipi dengan tangan, tampak lelah" />
+            <span class="reticle" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+          </figure>
+          <div>
+            <h2 class="reveal">Lelah sering tidak terasa. Reaksi yang melambat bisa diukur.</h2>
+            <p class="text reveal">
+              Pekerja bisa merasa masih kuat padahal fokusnya sudah turun. Waktu reaksi memberi
+              angka yang bisa dibandingkan dari hari ke hari, bukan sekadar perasaan.
+            </p>
+            <figure class="shift reveal" id="shift">
+              <figcaption><strong>Waktu reaksi selama satu shift</strong><span>Ilustrasi, bukan data penelitian</span></figcaption>
+              <svg viewBox="0 0 560 270" role="img" aria-label="Ilustrasi waktu reaksi yang naik dari 205 ms di awal shift menjadi 470 ms di jam kedelapan">
+                <g class="band"><rect x="0" y="162" width="560" height="68" fill="#16a34a" /><rect x="0" y="84" width="560" height="76" fill="#2563eb" /><rect x="0" y="10" width="560" height="72" fill="#ca8a04" /></g>
+                <g class="band-label"><text x="12" y="182">Normal</text><text x="12" y="104">Ringan</text><text x="12" y="30">Sedang</text></g>
+                <path class="shift-line" pathLength="1" d="M100 189 C134 188 134 186 156 185 S195 181 210 179 S246 170 264 163 S298 146 318 137 S349 120 373 110 S405 92 427 82 S461 64 482 56 S517 42 530 37" />
+                <g class="shift-dots"><circle cx="100" cy="189" r="6" /><circle cx="530" cy="37" r="6" /></g>
+                <g class="shift-value"><text x="100" y="218" text-anchor="middle">205 ms</text><text x="550" y="72" text-anchor="end">470 ms</text></g>
+                <g class="axis"><text x="100" y="260" text-anchor="middle">Mulai</text><text x="315" y="260" text-anchor="middle">Jam ke-4</text><text x="558" y="260" text-anchor="end">Jam ke-8</text></g>
+              </svg>
+            </figure>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== SKOR ===== -->
+      <section class="section section-alt" id="skor">
+        <div class="container">
+          <div class="section-head reveal">
+            <h2>Satu angka, langsung jelas artinya</h2>
+            <p>Skor adalah rata-rata waktu reaksi dalam milidetik. Makin kecil, makin cepat. Pilih kategori untuk melihat artinya.</p>
+          </div>
+          <div class="score-grid reveal" id="score">
+            <div class="gauge">
+              <svg viewBox="0 0 320 180" aria-hidden="true">
+                <g id="gaugeArcs"></g>
+                <g id="gaugeNeedle"><path d="M160 160 L160 52" /><circle cx="160" cy="160" r="8" /></g>
+              </svg>
+              <p class="gauge-value"><strong id="gaugeValue">210</strong> ms</p>
+            </div>
+            <div>
+              <div class="score-tabs" id="scoreTabs"></div>
+              <div class="score-detail" id="scoreDetail" aria-live="polite"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== CARA KERJA ===== -->
+      <section class="section" id="cara-kerja">
+        <div class="container">
+          <div class="section-head reveal"><h2>Dari login sampai hasil, sekitar dua menit</h2></div>
+          <ol class="steps reveal">
+            <li><span>1</span><h3>Login</h3><p>Pekerja masuk dengan akun yang dibuat admin.</p></li>
+            <li><span>2</span><h3>Tunggu hijau</h3><p>Layar berwarna merah. Klik secepatnya saat berubah hijau.</p></li>
+            <li><span>3</span><h3>Ulangi 20 kali</h3><p>Lima percobaan pertama adalah latihan dan tidak dihitung.</p></li>
+            <li><span>4</span><h3>Lihat hasil</h3><p>Skor, kategori, dan saran langsung muncul dan tersimpan.</p></li>
+          </ol>
+        </div>
+      </section>
+
+      <!-- ===== DASHBOARD ===== -->
+      <section class="section section-dark" id="dashboard">
+        <div class="container">
+          <div class="dash-head reveal">
+            <h2>Kondisi seluruh tim dalam satu layar</h2>
+            <ul>
+              <li><i class="ri-check-line"></i>Lihat siapa yang perlu perhatian hari ini</li>
+              <li><i class="ri-check-line"></i>Telusuri riwayat skor setiap pekerja</li>
+              <li><i class="ri-check-line"></i>Buat dan kelola akun pekerja dan admin</li>
+            </ul>
+          </div>
+          <figure class="dash-shot reveal">
+            <img src="/img/dashboard.jpg" width="2040" height="1275" loading="lazy" alt="Halaman ringkasan dashboard admin: total pekerja, grafik waktu reaksi harian, dan kondisi pekerja" />
+            <figcaption>Tampilan dashboard admin dengan data contoh.</figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <!-- ===== PENUTUP ===== -->
+      <section class="section closing">
+        <div class="container reveal">
+          <h2>Mulai tes sebelum shift berikutnya</h2>
+          <p>Belum punya akun? Minta admin di tempat kerja Anda untuk membuatkannya.</p>
+          <a href="/dashboard" class="btn btn-primary">Masuk ke dashboard</a>
+        </div>
+      </section>
+    </main>
 
     <footer class="footer">
       <div class="container">
-        <span>reactimetestihsan · Prototype</span>
-        <a href="dashboard/">Dashboard</a>
+        <span class="brand"><span class="brand-mark"><i class="ri-pulse-line"></i></span>reactimetestihsan</span>
+        <p>
+          Hasil tes adalah skrining sederhana, <strong>bukan diagnosis medis</strong>. Batas kategori
+          perlu divalidasi sebelum dipakai untuk keputusan kerja.
+        </p>
       </div>
     </footer>
+
+    <script src="/js/data.js"></script>
+    <script src="/js/home.js"></script>
   </body>
 </html>

@@ -3,6 +3,6 @@
     "@fortawesome/fontawesome-svg-core": "^6.5.1"
   },
   "scripts": {
-    "dev": "node server.js"
+    "dev": "node --env-file-if-exists=.env server.js"
   }
 }
