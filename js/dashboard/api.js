@@ -41,11 +41,13 @@ export async function getScoresSince(date) {
   }
 }
 
+const likeText = (search) => search.trim().replace(/\*/g, '').replace(/[\\%_]/g, '\\$&');
+
 export async function listResults({ search = '', kategori = '', page = 1, size = PAGE_SIZE }) {
   let query = db.from('results')
     .select(`${RESULT}, profiles!inner(id, nama, jabatan)`, { count: 'exact' })
     .order('created_at', { ascending: false });
-  const text = search.trim().replace(/\*/g, '').replace(/[\\%_]/g, '\\$&');
+  const text = likeText(search);
   if (text) query = query.ilike('profiles.nama', `%${text}%`);
   if (kategori) query = query.eq('kategori', kategori);
 
@@ -78,3 +80,30 @@ async function usersApi(method, id, body) {
 export const createUser = (body) => usersApi('POST', null, body);
 export const updateUser = (id, body) => usersApi('PATCH', id, body);
 export const deleteUser = (id) => usersApi('DELETE', id);
+
+// Id semua hasil yang cocok dengan filter, untuk "pilih semua". Bertahap per 1000 baris.
+export async function getResultIds({ search = '', kategori = '', workerId = '' } = {}) {
+  const size = 1000;
+  const all = [];
+  for (;;) {
+    let query = db.from('results').select('id, profiles!inner(id)').order('created_at', { ascending: false }).order('id');
+    const text = likeText(search);
+    if (text) query = query.ilike('profiles.nama', `%${text}%`);
+    if (kategori) query = query.eq('kategori', kategori);
+    if (workerId) query = query.eq('worker_id', workerId);
+    const rows = await unwrap(query.range(all.length, all.length + size - 1));
+    all.push(...rows.map((r) => r.id));
+    if (rows.length < size) return all;
+  }
+}
+
+// Hasil lengkap (dengan data pekerja) untuk diunduh, terbaru dulu. Id dikirim per 150 supaya URL tidak terlalu panjang.
+export async function getResultsByIds(ids) {
+  const all = [];
+  for (let i = 0; i < ids.length; i += 150) {
+    all.push(...await unwrap(db.from('results')
+      .select(`${RESULT}, profiles(id, nama, username, gender, umur, jabatan)`)
+      .in('id', ids.slice(i, i + 150))));
+  }
+  return all.sort((a, b) => b.created_at.localeCompare(a.created_at));
+}

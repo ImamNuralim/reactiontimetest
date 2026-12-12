@@ -1,6 +1,7 @@
 // Halaman khusus admin: ringkasan dan kelola pengguna.
 import { $, badge, confirmDelete, esc, fmtDateTime, fmtDay, initials, lineChart, mean, pageHead, person, roleName, showError, stateBox, toast } from './ui.js';
-import { createUser, deleteUser, getProfile, getScoresSince, getUserResults, getUsers, getWorkersWithLatest, listResults, updateUser } from './api.js';
+import { createUser, deleteUser, getProfile, getResultIds, getScoresSince, getUserResults, getUsers, getWorkersWithLatest, listResults, updateUser } from './api.js';
+import { bindSelection, exportMeta, selectionBar } from './export.js';
 import { scoreTable } from './scores.js';
 
 const TREND_DAYS = 14;
@@ -179,7 +180,8 @@ export async function userDetailPage({ me, id, go }) {
           </div>
           <div class="card card-table">
             <div class="card-head"><h2>Riwayat tes</h2></div>
-            ${scoreTable(results, { withPerson: false })}
+            ${selectionBar()}
+            ${scoreTable(results, { withPerson: false, selectable: true })}
           </div>`}
         </div>
         <div class="card">
@@ -193,6 +195,13 @@ export async function userDetailPage({ me, id, go }) {
       </div>`,
     mount(root) {
       $('#deleteBtn', root)?.addEventListener('click', () => askDelete(u, () => go('/pengguna')));
+      if (results.length) {
+        bindSelection(root, {
+          allIds: () => getResultIds({ workerId: u.id }),
+          allLabel: () => 'Pilih semua tes pekerja ini',
+          meta: (rows) => exportMeta(rows, `Riwayat Tes ${u.nama}`),
+        });
+      }
       const el = $('#progress', root);
       if (el) lineChart(el, [...results].reverse().map((r) => ({ label: fmtDay(r.created_at), tip: fmtDateTime(r.created_at), value: r.avg })));
     },

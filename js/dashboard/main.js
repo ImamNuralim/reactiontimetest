@@ -82,7 +82,7 @@ async function render({ silent = false } = {}) {
       me, go, setMe, refresh: render, id: path.match(match.re)[1], query: new URLSearchParams(search),
     });
     if (mine !== visit) return;
-    document.title = `${page.title} · reactimetestihsan`;
+    document.title = `${page.title} · reactiontimetest`;
     root.innerHTML = page.html;
     page.mount?.(root);
     if (!silent) root.focus({ preventScroll: true });
@@ -119,7 +119,7 @@ function showLogin(message) {
   leaveTest(true);
   if ($('#confirmDialog').open) $('#confirmDialog').close();
   $('#page').innerHTML = '';
-  document.title = 'Masuk · reactimetestihsan';
+  document.title = 'Masuk · reactiontimetest';
   showError($('#loginError'), message);
   showOnly('login');
 }

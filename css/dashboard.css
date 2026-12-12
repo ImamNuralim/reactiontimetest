@@ -336,3 +336,14 @@ a.person:hover strong { text-decoration: underline; }
 @media (prefers-reduced-motion: reduce) {
   .sidebar, .progress div { transition: none; }
 }
+
+/* ---------- Pilih & unduh ---------- */
+.select-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 1rem; min-height: 3.6rem; padding: 0.6rem 1.5rem; border-bottom: 1px solid var(--line); font-size: 0.9rem; }
+.select-bar .muted { display: inline-flex; align-items: center; gap: 0.4rem; }
+.select-bar button.link { background: none; border: 0; padding: 0; cursor: pointer; font-family: inherit; }
+.select-bar button.link:disabled { opacity: 0.5; cursor: default; }
+.select-bar .actions { margin-left: auto; }
+.select-bar .btn { padding: 0.45rem 0.85rem; font-size: 0.88rem; }
+.card-head + .select-bar { margin-top: 1rem; border-top: 1px solid var(--line); }
+.table .col-pick { width: 1%; padding-right: 0; }
+.col-pick input { width: 1.05rem; height: 1.05rem; accent-color: var(--brand); cursor: pointer; vertical-align: middle; }

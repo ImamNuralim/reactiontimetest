@@ -1,12 +1,13 @@
 // Halaman skor: daftar (admin: semua pekerja, pekerja: miliknya sendiri) dan detail.
 import { $, badge, esc, fmtDateTime, pageHead, person, stateBox, trialsChart } from './ui.js';
-import { PAGE_SIZE, getResult, listResults } from './api.js';
+import { PAGE_SIZE, getResult, getResultIds, listResults } from './api.js';
+import { bindSelection, exportMeta, pickCell, pickHead, selectionBar } from './export.js';
 
-export function scoreTable(rows, { withPerson, withLink = true }) {
+export function scoreTable(rows, { withPerson, withLink = true, selectable = false }) {
   return `<div class="table-wrap"><table class="table">
-    <thead><tr>${withPerson ? '<th>Pekerja</th>' : ''}<th>Waktu tes</th><th class="num">Rata-rata</th><th>Kategori</th>${withLink ? '<th></th>' : ''}</tr></thead>
+    <thead><tr>${selectable ? pickHead() : ''}${withPerson ? '<th>Pekerja</th>' : ''}<th>Waktu tes</th><th class="num">Rata-rata</th><th>Kategori</th>${withLink ? '<th></th>' : ''}</tr></thead>
     <tbody>${rows.map((r) => `<tr>
-      ${withPerson ? `<td>${person(r.profiles, r.profiles.jabatan)}</td>` : ''}
+      ${selectable ? pickCell(r) : ''}${withPerson ? `<td>${person(r.profiles, r.profiles.jabatan)}</td>` : ''}
       <td>${fmtDateTime(r.created_at)}</td>
       <td class="num">${r.avg} ms</td>
       <td>${badge(r.kategori)}</td>
@@ -33,7 +34,7 @@ export async function scoresPage({ me, query }) {
           : 'Selesaikan tes pertama Anda untuk melihat skor di sini.');
     }
     const from = (page - 1) * PAGE_SIZE + 1;
-    return `${scoreTable(rows, { withPerson: isAdmin })}
+    return `${scoreTable(rows, { withPerson: isAdmin, selectable: true })}
       <div class="pager"><span>${from}–${from + rows.length - 1} dari ${count} skor</span>
         <span>
           <button class="icon-btn" data-page="${page - 1}" aria-label="Halaman sebelumnya" ${page <= 1 ? 'disabled' : ''}><i class="ri-arrow-left-s-line"></i></button>
@@ -52,9 +53,15 @@ export async function scoresPage({ me, query }) {
           ${isAdmin ? `<div class="search"><i class="ri-search-line"></i><input type="search" id="search" placeholder="Cari nama pekerja" aria-label="Cari nama pekerja" value="${esc(filter.search)}" /></div>` : ''}
           <select id="kategori" aria-label="Filter kategori"><option value="">Semua kategori</option>${options}</select>
         </div>
+        ${selectionBar()}
         <div id="list">${listHtml()}</div>
       </div>`,
     mount(root) {
+      const picker = bindSelection(root, {
+        allIds: () => getResultIds({ search: filter.search, kategori: filter.kategori }),
+        allLabel: () => (latest.count ? `Pilih semua ${latest.count} tes${filter.search || filter.kategori ? ' yang cocok' : ''}` : ''),
+        meta: (rows) => exportMeta(rows, 'Hasil Tes Waktu Reaksi'),
+      });
       let request = 0;
       let timer;
       const reload = async () => {
@@ -71,6 +78,7 @@ export async function scoresPage({ me, query }) {
           latest = result;
           filter.page = result.page;
           list.innerHTML = listHtml();
+          picker.sync();
         } catch (e) {
           console.error(e);
           if (mine === request) list.innerHTML = stateBox('ri-wifi-off-line', 'Gagal memuat skor', 'Periksa koneksi lalu coba lagi.');
