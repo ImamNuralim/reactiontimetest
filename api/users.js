@@ -39,7 +39,7 @@ function validate(input, isNew) {
     nama: str(b.nama),
     gender: b.gender,
     umur: Number(b.umur),
-    jabatan: str(b.jabatan),
+    tahun_masuk: Number(b.tahun_masuk),
     role: b.role,
   };
   const password = typeof b.password === 'string' ? b.password : '';
@@ -50,7 +50,7 @@ function validate(input, isNew) {
   else if (!profile.nama || profile.nama.length > 100) error = 'Nama wajib diisi (maksimal 100 karakter).';
   else if (!['Laki-laki', 'Perempuan'].includes(profile.gender)) error = 'Gender tidak valid.';
   else if (!Number.isInteger(profile.umur) || profile.umur < 15 || profile.umur > 100) error = 'Umur harus antara 15 dan 100.';
-  else if (!profile.jabatan || profile.jabatan.length > 100) error = 'Jabatan wajib diisi (maksimal 100 karakter).';
+  else if (!Number.isInteger(profile.tahun_masuk) || profile.tahun_masuk < 1950 || profile.tahun_masuk > new Date().getFullYear()) error = 'Tahun masuk kerja tidak valid.';
   else if (!['admin', 'pekerja'].includes(profile.role)) error = 'Peran tidak valid.';
   return { profile, password, error };
 }

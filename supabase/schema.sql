@@ -6,7 +6,7 @@ create table public.profiles (
   nama        text not null check (length(trim(nama)) between 1 and 100),
   gender      text not null check (gender in ('Laki-laki', 'Perempuan')),
   umur        int  not null check (umur between 15 and 100),
-  jabatan     text not null check (length(trim(jabatan)) between 1 and 100),
+  tahun_masuk int  check (tahun_masuk between 1950 and 2100), -- masa kerja = tahun ini - tahun_masuk
   role        text not null default 'pekerja' check (role in ('admin', 'pekerja')),
   created_at  timestamptz not null default now()
 );

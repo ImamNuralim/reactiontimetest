@@ -1,5 +1,5 @@
 // Unduh hasil tes sebagai Excel (.xlsx) atau PDF. Library dimuat saat tombol diklik.
-import { fmtDateTime, toast } from './ui.js';
+import { fmtDateTime, lamaKerja, toast } from './ui.js';
 import { getResultsByIds } from './api.js';
 
 const LIBS = {
@@ -37,13 +37,13 @@ const safeName = (s) => s.trim().replace(/[^\w.-]+/g, '-').replace(/^-+|-+$/g, '
 // ---------- EXCEL ----------
 function toExcel(rows, { title, filename }) {
   const trialHeads = Array.from({ length: TOTAL_TRIALS }, (_, i) => `P${i + 1}${i < PRACTICE_TRIALS ? ' (latihan)' : ''}`);
-  const head = ['No', 'Nama', 'Username', 'Jabatan', 'Gender', 'Umur', 'Waktu tes', 'Rata-rata (ms)', 'Kategori', ...trialHeads];
+  const head = ['No', 'Nama', 'Username', 'Tahun masuk', 'Masa kerja', 'Gender', 'Umur', 'Waktu tes', 'Rata-rata (ms)', 'Kategori', ...trialHeads];
   const body = rows.map((r, i) => [
-    i + 1, r.profiles.nama, r.profiles.username, r.profiles.jabatan, r.profiles.gender, r.profiles.umur,
+    i + 1, r.profiles.nama, r.profiles.username, r.profiles.tahun_masuk ?? '', r.profiles.tahun_masuk ? lamaKerja(r.profiles.tahun_masuk) : '', r.profiles.gender, r.profiles.umur,
     new Date(r.created_at), r.avg, r.kategori, ...r.trials,
   ]);
   const ws = XLSX.utils.aoa_to_sheet([[title], [`Diunduh ${fmtDateTime(new Date())} · ${rows.length} tes`], [], head, ...body], { cellDates: true, dateNF: 'dd/mm/yyyy hh:mm' });
-  ws['!cols'] = [4, 24, 14, 18, 11, 6, 17, 14, 17, ...trialHeads.map(() => 8)].map((wch) => ({ wch }));
+  ws['!cols'] = [4, 24, 14, 11, 18, 11, 6, 17, 14, 17, ...trialHeads.map(() => 8)].map((wch) => ({ wch }));
   ws['!autofilter'] = { ref: XLSX.utils.encode_range({ s: { r: 3, c: 0 }, e: { r: 3 + body.length, c: head.length - 1 } }) };
 
   const wb = XLSX.utils.book_new();
@@ -68,16 +68,16 @@ function toPdf(rows, { title, filename, worker }) {
   let y = 28;
   if (worker) {
     doc.setTextColor(30).setFontSize(10);
-    doc.text(`Nama: ${worker.nama}    Jabatan: ${worker.jabatan}    Gender: ${worker.gender}    Umur: ${worker.umur} tahun`, 14, y);
+    doc.text(`Nama: ${worker.nama}    Masa kerja: ${worker.tahun_masuk ? `sejak ${worker.tahun_masuk} (${lamaKerja(worker.tahun_masuk)})` : '-'}    Gender: ${worker.gender}    Umur: ${worker.umur} tahun`, 14, y);
     y += 6;
   }
 
   const head = worker
     ? ['No', 'Waktu tes', 'Rata-rata', 'Kategori', 'Waktu per percobaan (ms), 5 pertama latihan']
-    : ['No', 'Nama', 'Jabatan', 'Waktu tes', 'Rata-rata', 'Kategori'];
+    : ['No', 'Nama', 'Masa kerja', 'Waktu tes', 'Rata-rata', 'Kategori'];
   const body = rows.map((r, i) => (worker
     ? [i + 1, fmtDateTime(r.created_at), `${r.avg} ms`, r.kategori, r.trials.join(', ')]
-    : [i + 1, r.profiles.nama, r.profiles.jabatan, fmtDateTime(r.created_at), `${r.avg} ms`, r.kategori]));
+    : [i + 1, r.profiles.nama, r.profiles.tahun_masuk ? `${r.profiles.tahun_masuk} (${lamaKerja(r.profiles.tahun_masuk)})` : '-', fmtDateTime(r.created_at), `${r.avg} ms`, r.kategori]));
   const katCol = worker ? 3 : 5;
 
   doc.autoTable({

@@ -3,7 +3,7 @@
 export const PAGE_SIZE = 15;
 export const db = SUPABASE_KEY ? supabase.createClient(SUPABASE_URL, SUPABASE_KEY) : null;
 
-const PROFILE = 'id, username, nama, gender, umur, jabatan, role, created_at';
+const PROFILE = 'id, username, nama, gender, umur, tahun_masuk, role, created_at';
 const RESULT = 'id, worker_id, avg, kategori, trials, created_at';
 
 async function unwrap(query) {
@@ -17,7 +17,7 @@ export const getUsers = () => unwrap(db.from('profiles').select(PROFILE).order('
 
 // Pekerja beserta satu hasil terbarunya (w.results[0])
 export const getWorkersWithLatest = () => unwrap(db.from('profiles')
-  .select('id, nama, jabatan, results(avg, kategori, created_at)')
+  .select('id, nama, tahun_masuk, results(avg, kategori, created_at)')
   .eq('role', 'pekerja')
   .order('created_at', { referencedTable: 'results', ascending: false })
   .limit(1, { referencedTable: 'results' }));
@@ -26,7 +26,7 @@ export const getUserResults = (id, limit) => unwrap(db.from('results').select(RE
   .eq('worker_id', id).order('created_at', { ascending: false }).limit(limit));
 
 export const getResult = (id) => unwrap(db.from('results')
-  .select(`${RESULT}, profiles(id, nama, jabatan)`).eq('id', id).maybeSingle());
+  .select(`${RESULT}, profiles(id, nama, tahun_masuk)`).eq('id', id).maybeSingle());
 
 // Supabase mengembalikan maksimal 1000 baris per permintaan, jadi diambil bertahap.
 export async function getScoresSince(date) {
@@ -45,7 +45,7 @@ const likeText = (search) => search.trim().replace(/\*/g, '').replace(/[\\%_]/g,
 
 export async function listResults({ search = '', kategori = '', page = 1, size = PAGE_SIZE }) {
   let query = db.from('results')
-    .select(`${RESULT}, profiles!inner(id, nama, jabatan)`, { count: 'exact' })
+    .select(`${RESULT}, profiles!inner(id, nama, tahun_masuk)`, { count: 'exact' })
     .order('created_at', { ascending: false });
   const text = likeText(search);
   if (text) query = query.ilike('profiles.nama', `%${text}%`);
@@ -102,7 +102,7 @@ export async function getResultsByIds(ids) {
   const all = [];
   for (let i = 0; i < ids.length; i += 150) {
     all.push(...await unwrap(db.from('results')
-      .select(`${RESULT}, profiles(id, nama, username, gender, umur, jabatan)`)
+      .select(`${RESULT}, profiles(id, nama, username, gender, umur, tahun_masuk)`)
       .in('id', ids.slice(i, i + 150))));
   }
   return all.sort((a, b) => b.created_at.localeCompare(a.created_at));

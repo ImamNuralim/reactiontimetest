@@ -1,5 +1,5 @@
 // Halaman khusus admin: ringkasan dan kelola pengguna.
-import { $, badge, confirmDelete, esc, fmtDateTime, fmtDay, initials, lineChart, mean, pageHead, person, roleName, showError, stateBox, toast } from './ui.js';
+import { $, badge, confirmDelete, esc, fmtDateTime, fmtDay, initials, lineChart, masaKerja, mean, pageHead, person, roleName, showError, stateBox, toast } from './ui.js';
 import { createUser, deleteUser, getProfile, getResultIds, getScoresSince, getUserResults, getUsers, getWorkersWithLatest, listResults, updateUser } from './api.js';
 import { bindSelection, exportMeta, selectionBar } from './export.js';
 import { scoreTable } from './scores.js';
@@ -105,13 +105,13 @@ export async function usersPage({ me, refresh }) {
   const listHtml = () => {
     const q = filter.search.trim().toLowerCase();
     const rows = users.filter((u) => (!filter.role || u.role === filter.role)
-      && (!q || [u.nama, u.username, u.jabatan].some((v) => v.toLowerCase().includes(q))));
+      && (!q || [u.nama, u.username, String(u.tahun_masuk ?? '')].some((v) => v.toLowerCase().includes(q))));
     if (!rows.length) return stateBox('ri-search-line', 'Tidak ada pengguna yang cocok', 'Ubah kata kunci atau peran.');
     return `<div class="table-wrap"><table class="table">
-      <thead><tr><th>Nama</th><th>Jabatan</th><th>Gender</th><th class="num">Umur</th><th>Peran</th><th></th></tr></thead>
+      <thead><tr><th>Nama</th><th>Masa kerja</th><th>Gender</th><th class="num">Umur</th><th>Peran</th><th></th></tr></thead>
       <tbody>${rows.map((u) => `<tr>
         <td>${person(u, '@' + u.username)}</td>
-        <td>${esc(u.jabatan)}</td>
+        <td>${esc(masaKerja(u.tahun_masuk))}</td>
         <td>${esc(u.gender)}</td>
         <td class="num">${u.umur}</td>
         <td><span class="role-tag ${u.role}">${roleName(u.role)}</span></td>
@@ -131,7 +131,7 @@ export async function usersPage({ me, refresh }) {
     })}
       <div class="card card-table">
         <div class="filters">
-          <div class="search"><i class="ri-search-line"></i><input type="search" id="search" placeholder="Cari nama, username, atau jabatan" aria-label="Cari pengguna" /></div>
+          <div class="search"><i class="ri-search-line"></i><input type="search" id="search" placeholder="Cari nama, username, atau tahun masuk" aria-label="Cari pengguna" /></div>
           <select id="role" aria-label="Filter peran"><option value="">Semua peran</option><option value="pekerja">Pekerja</option><option value="admin">Admin</option></select>
         </div>
         <div id="list">${listHtml()}</div>
@@ -158,10 +158,9 @@ export async function userDetailPage({ me, id, go }) {
   const [u, results] = await Promise.all([getProfile(id), getUserResults(id, HISTORY)]);
   if (!u) return notFound();
   const bio = [
-    ['Username', u.username], ['Jabatan', u.jabatan], ['Gender', u.gender],
+    ['Username', u.username], ['Masa kerja', masaKerja(u.tahun_masuk)], ['Gender', u.gender],
     ['Umur', `${u.umur} tahun`], ['Terdaftar', fmtDateTime(u.created_at)],
   ];
-  const showScores = u.role === 'pekerja' || results.length;
   return {
     title: u.nama,
     html: `${pageHead({
@@ -172,8 +171,7 @@ export async function userDetailPage({ me, id, go }) {
     })}
       <div class="grid-2">
         <div class="stack">
-          ${!showScores ? `<div class="card">${stateBox('ri-admin-line', 'Akun admin', 'Admin tidak mengerjakan tes, jadi tidak ada skor.')}</div>`
-    : !results.length ? `<div class="card">${stateBox('ri-bar-chart-2-line', 'Belum ada skor', 'Pengguna ini belum pernah menyelesaikan tes.')}</div>`
+          ${!results.length ? `<div class="card">${stateBox('ri-bar-chart-2-line', 'Belum ada skor', 'Pengguna ini belum pernah menyelesaikan tes.')}</div>`
       : `<div class="card">
             <div class="card-head"><div><h2>Perkembangan waktu reaksi</h2><p>${results.length} tes terakhir, dalam ms. Makin tinggi makin lambat.</p></div></div>
             <div class="line-chart" id="progress" role="img" aria-label="Grafik waktu reaksi, angkanya ada di tabel riwayat tes"></div>
@@ -213,7 +211,7 @@ export async function userFormPage({ me, id, go, setMe }) {
   const u = id ? await getProfile(id) : null;
   if (id && !u) return notFound();
   const isSelf = u?.id === me.id;
-  const value = (key) => (u ? `value="${esc(u[key])}"` : '');
+  const value = (key) => (u ? `value="${esc(u[key] ?? '')}"` : '');
   const option = (key, v, label = v) => `<option value="${v}" ${u?.[key] === v ? 'selected' : ''}>${label}</option>`;
   const backTo = u ? `/pengguna/${u.id}` : '/pengguna';
 
@@ -231,7 +229,8 @@ export async function userFormPage({ me, id, go, setMe }) {
           <div class="field-row">
             <label class="field"><span>Gender</span><select name="gender" required><option value="">Pilih gender</option>${option('gender', 'Laki-laki')}${option('gender', 'Perempuan')}</select></label>
             <label class="field"><span>Umur</span><input name="umur" type="number" min="15" max="100" required ${value('umur')} /></label>
-            <label class="field"><span>Jabatan</span><input name="jabatan" maxlength="100" autocomplete="off" required ${value('jabatan')} /></label>
+            <label class="field"><span>Tahun masuk kerja</span><input name="tahun_masuk" type="number" min="1950" max="${new Date().getFullYear()}" placeholder="mis. 2018" required ${value('tahun_masuk')} />
+              <small>Masa kerja dihitung otomatis sampai tahun ini.</small></label>
             <label class="field"><span>Peran</span><select name="role" ${isSelf ? 'disabled' : ''}>${option('role', 'pekerja', 'Pekerja')}${option('role', 'admin', 'Admin')}</select>
               ${isSelf ? '<small>Peran akun sendiri tidak bisa diubah.</small>' : ''}</label>
           </div>

@@ -1,5 +1,5 @@
 // Halaman skor: daftar (admin: semua pekerja, pekerja: miliknya sendiri) dan detail.
-import { $, badge, esc, fmtDateTime, pageHead, person, stateBox, trialsChart } from './ui.js';
+import { $, badge, esc, fmtDateTime, masaKerja, pageHead, person, stateBox, trialsChart } from './ui.js';
 import { PAGE_SIZE, getResult, getResultIds, listResults } from './api.js';
 import { bindSelection, exportMeta, pickCell, pickHead, selectionBar } from './export.js';
 
@@ -7,7 +7,7 @@ export function scoreTable(rows, { withPerson, withLink = true, selectable = fal
   return `<div class="table-wrap"><table class="table">
     <thead><tr>${selectable ? pickHead() : ''}${withPerson ? '<th>Pekerja</th>' : ''}<th>Waktu tes</th><th class="num">Rata-rata</th><th>Kategori</th>${withLink ? '<th></th>' : ''}</tr></thead>
     <tbody>${rows.map((r) => `<tr>
-      ${selectable ? pickCell(r) : ''}${withPerson ? `<td>${person(r.profiles, r.profiles.jabatan)}</td>` : ''}
+      ${selectable ? pickCell(r) : ''}${withPerson ? `<td>${person(r.profiles, masaKerja(r.profiles.tahun_masuk))}</td>` : ''}
       <td>${fmtDateTime(r.created_at)}</td>
       <td class="num">${r.avg} ms</td>
       <td>${badge(r.kategori)}</td>
@@ -124,7 +124,7 @@ export async function scoreDetailPage({ me, id }) {
           ${trialsChart(r)}
         </div>
         <div class="card">
-          ${me.role === 'admin' ? `${person(r.profiles, r.profiles.jabatan)}<br />` : ''}
+          ${me.role === 'admin' ? `${person(r.profiles, masaKerja(r.profiles.tahun_masuk))}<br />` : ''}
           ${badge(r.kategori)}
           <div class="big-score"><strong>${r.avg}</strong><span>ms, rata-rata ${TOTAL_TRIALS - PRACTICE_TRIALS} percobaan</span></div>
           <div class="advice">

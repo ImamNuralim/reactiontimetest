@@ -10,6 +10,12 @@ export const mean = (arr) => arr.reduce((a, b) => a + b, 0) / arr.length;
 export const fmtDateTime = (iso) => new Date(iso).toLocaleString('id-ID', { dateStyle: 'medium', timeStyle: 'short' });
 export const fmtDay = (d) => new Date(d).toLocaleDateString('id-ID', { day: 'numeric', month: 'short' });
 export const roleName = (role) => (role === 'admin' ? 'Admin' : 'Pekerja');
+// Masa kerja dari tahun masuk, mis. "2018 · 8 tahun"
+export const lamaKerja = (tahun) => {
+  const n = new Date().getFullYear() - tahun;
+  return n < 1 ? 'kurang dari 1 tahun' : `${n} tahun`;
+};
+export const masaKerja = (tahun) => (tahun ? `${tahun} · ${lamaKerja(tahun)}` : 'Masa kerja belum diisi');
 export const initials = (nama) => nama.trim().split(/\s+/).slice(0, 2).map((w) => w[0].toUpperCase()).join('');
 
 export const badge = (kategori) => `<span class="badge ${CATEGORIES[kategori].cls}">${esc(kategori)}</span>`;

@@ -1,4 +1,4 @@
-// Halaman tes waktu reaksi (pekerja).
+// Halaman tes waktu reaksi (pekerja dan admin).
 import { $, badge, esc, fmtDateTime, pageHead } from './ui.js';
 import { getUserResults, saveResult } from './api.js';
 
