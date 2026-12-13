@@ -37,13 +37,13 @@ const safeName = (s) => s.trim().replace(/[^\w.-]+/g, '-').replace(/^-+|-+$/g, '
 // ---------- EXCEL ----------
 function toExcel(rows, { title, filename }) {
   const trialHeads = Array.from({ length: TOTAL_TRIALS }, (_, i) => `P${i + 1}${i < PRACTICE_TRIALS ? ' (latihan)' : ''}`);
-  const head = ['No', 'Nama', 'Username', 'Tahun masuk', 'Masa kerja', 'Gender', 'Umur', 'Waktu tes', 'Rata-rata (ms)', 'Kategori', ...trialHeads];
+  const head = ['No', 'Nama', 'Tahun masuk', 'Masa kerja', 'Gender', 'Umur', 'Waktu tes', 'Rata-rata (ms)', 'Kategori', ...trialHeads];
   const body = rows.map((r, i) => [
-    i + 1, r.profiles.nama, r.profiles.username, r.profiles.tahun_masuk ?? '', r.profiles.tahun_masuk ? lamaKerja(r.profiles.tahun_masuk) : '', r.profiles.gender, r.profiles.umur,
+    i + 1, r.profiles.nama, r.profiles.tahun_masuk ?? '', r.profiles.tahun_masuk ? lamaKerja(r.profiles.tahun_masuk) : '', r.profiles.gender, r.profiles.umur,
     new Date(r.created_at), r.avg, r.kategori, ...r.trials,
   ]);
   const ws = XLSX.utils.aoa_to_sheet([[title], [`Diunduh ${fmtDateTime(new Date())} · ${rows.length} tes`], [], head, ...body], { cellDates: true, dateNF: 'dd/mm/yyyy hh:mm' });
-  ws['!cols'] = [4, 24, 14, 11, 18, 11, 6, 17, 14, 17, ...trialHeads.map(() => 8)].map((wch) => ({ wch }));
+  ws['!cols'] = [4, 24, 11, 18, 11, 6, 17, 14, 17, ...trialHeads.map(() => 8)].map((wch) => ({ wch }));
   ws['!autofilter'] = { ref: XLSX.utils.encode_range({ s: { r: 3, c: 0 }, e: { r: 3 + body.length, c: head.length - 1 } }) };
 
   const wb = XLSX.utils.book_new();
@@ -72,20 +72,21 @@ function toPdf(rows, { title, filename, worker }) {
     y += 6;
   }
 
-  const head = worker
-    ? ['No', 'Waktu tes', 'Rata-rata', 'Kategori', 'Waktu per percobaan (ms), 5 pertama latihan']
-    : ['No', 'Nama', 'Masa kerja', 'Waktu tes', 'Rata-rata', 'Kategori'];
-  const body = rows.map((r, i) => (worker
-    ? [i + 1, fmtDateTime(r.created_at), `${r.avg} ms`, r.kategori, r.trials.join(', ')]
-    : [i + 1, r.profiles.nama, r.profiles.tahun_masuk ? `${r.profiles.tahun_masuk} (${lamaKerja(r.profiles.tahun_masuk)})` : '-', fmtDateTime(r.created_at), `${r.avg} ms`, r.kategori]));
-  const katCol = worker ? 3 : 5;
+  // Kolom sama dengan Excel; 20 percobaan digabung dalam satu kolom supaya muat di A4.
+  const head = ['No', 'Nama', 'Tahun masuk', 'Masa kerja', 'Gender', 'Umur', 'Waktu tes', 'Rata-rata (ms)', 'Kategori', `Percobaan (ms), ${PRACTICE_TRIALS} pertama latihan`];
+  const body = rows.map((r, i) => {
+    const p = r.profiles;
+    return [i + 1, p.nama, p.tahun_masuk ?? '-', p.tahun_masuk ? lamaKerja(p.tahun_masuk) : '-', p.gender, p.umur,
+      fmtDateTime(r.created_at), r.avg, r.kategori, r.trials.join(', ')];
+  });
+  const katCol = 8;
 
   doc.autoTable({
     head: [head], body, startY: y,
-    styles: { fontSize: 9, cellPadding: 2 },
+    styles: { fontSize: 8, cellPadding: 1.5 },
     headStyles: { fillColor: [59, 130, 246] },
     alternateRowStyles: { fillColor: [245, 247, 250] },
-    columnStyles: { 0: { cellWidth: 10, halign: 'right' }, [katCol - 1]: { halign: 'right' } },
+    columnStyles: { 0: { cellWidth: 8, halign: 'right' }, 5: { halign: 'right' }, 7: { halign: 'right' }, 9: { cellWidth: 70, fontSize: 7 } },
     didParseCell: (d) => {
       if (d.section === 'body' && d.column.index === katCol) {
         d.cell.styles.textColor = PDF_COLORS[d.cell.raw] || 30;

@@ -102,7 +102,7 @@ export async function getResultsByIds(ids) {
   const all = [];
   for (let i = 0; i < ids.length; i += 150) {
     all.push(...await unwrap(db.from('results')
-      .select(`${RESULT}, profiles(id, nama, username, gender, umur, tahun_masuk)`)
+      .select(`${RESULT}, profiles(id, nama, gender, umur, tahun_masuk)`)
       .in('id', ids.slice(i, i + 150))));
   }
   return all.sort((a, b) => b.created_at.localeCompare(a.created_at));
