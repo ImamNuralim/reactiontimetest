@@ -29,30 +29,28 @@ html { scroll-behavior: smooth; scroll-padding-top: 72px; }
 .cta { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 2rem; }
 .cta .btn { padding: 0.8rem 1.35rem; }
 
-/* Ilustrasi kartu rekap admin (dekoratif, tidak bisa diklik) */
-.recap { position: relative; width: 100%; max-width: 440px; margin: 0 auto; padding: 1.35rem; background: #fff; border: 1px solid var(--line); border-radius: 20px; box-shadow: 0 24px 60px -24px rgba(37, 99, 235, 0.35), var(--shadow); pointer-events: none; user-select: none; }
-.recap-head { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 1rem; }
-.recap-head strong { display: block; font-size: 1.05rem; }
-.recap-head span { font-size: 0.85rem; color: var(--muted); }
-.recap-live { display: inline-flex; align-items: center; gap: 0.4rem; padding: 0.2rem 0.6rem; border-radius: 999px; background: #f0fdf4; color: var(--normal) !important; font-weight: 600; }
-.recap-live i { width: 7px; height: 7px; border-radius: 50%; background: currentColor; animation: recap-blink 1.6s ease-in-out infinite; }
-.recap-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 0.6rem; margin-bottom: 1rem; }
-.recap-stats div { padding: 0.65rem 0.8rem; border-radius: 12px; background: #f6f8fb; }
-.recap-stats div:last-child { background: #fef2f2; }
-.recap-stats b { display: block; font-size: 1.45rem; line-height: 1.2; font-variant-numeric: tabular-nums; }
-.recap-stats div:last-child b { color: var(--berat); }
-.recap-stats span { font-size: 0.8rem; color: var(--muted); }
-.recap-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.35rem; }
-.recap-list li { display: grid; grid-template-columns: 36px 1fr auto auto; align-items: center; gap: 0.7rem; padding: 0.5rem 0.55rem; border-radius: 12px; transition: background 1.2s ease; }
-.recap-list li.new { background: #eff6ff; animation: recap-in 0.5s ease both; }
-.recap-list .av { display: grid; place-items: center; width: 36px; height: 36px; border-radius: 50%; background: #e2e8f0; color: #334155; font-size: 0.8rem; font-weight: 700; }
-.recap-list .who strong { display: block; font-size: 0.92rem; line-height: 1.3; }
-.recap-list .who span { font-size: 0.78rem; color: var(--muted); }
-.recap-list .ms { font-size: 0.92rem; font-weight: 700; font-variant-numeric: tabular-nums; }
-.recap-list .tag { padding: 0.15rem 0.55rem; border-radius: 999px; font-size: 0.75rem; font-weight: 600; color: #fff; white-space: nowrap; }
-@keyframes recap-in { from { opacity: 0; transform: translateY(-10px); } }
-@keyframes recap-blink { 50% { opacity: 0.3; } }
-@media (prefers-reduced-motion: reduce) { .recap-live i, .recap-list li.new { animation: none; } }
+/* Foto hero: bingkai lengkung dengan bentuk dekoratif di belakang */
+.portrait { position: relative; width: min(100%, 380px); margin: 0 auto; padding: 1.5rem 1.5rem 2rem; }
+.portrait-frame { position: relative; z-index: 1; aspect-ratio: 364 / 460; overflow: hidden; border-radius: 999px 999px 28px 28px; border: 6px solid #fff; box-shadow: 0 30px 60px -28px rgba(15, 23, 42, 0.45); background: #2b6f8a; }
+.portrait-frame img { width: 100%; height: 100%; object-fit: cover; object-position: center top; display: block; transition: transform 0.8s ease; }
+.portrait:hover .portrait-frame img { transform: scale(1.04); }
+.portrait-frame::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, transparent 60%, rgba(37, 99, 235, 0.25)); pointer-events: none; }
+.portrait-back { position: absolute; inset: 3.5rem -0.5rem 0.5rem 3rem; border-radius: 999px 999px 32px 32px; background: linear-gradient(150deg, #3b82f6, #1d4ed8); transform: rotate(6deg); }
+.portrait-dots { position: absolute; left: -0.5rem; bottom: 1rem; width: 110px; height: 110px; background: radial-gradient(#93c5fd 2px, transparent 2.5px) 0 0 / 14px 14px; z-index: 0; }
+.portrait-ring { position: absolute; top: 0; right: 0; width: 84px; height: 84px; border-radius: 50%; border: 3px dashed #93c5fd; animation: portrait-spin 24s linear infinite; }
+.chip { position: absolute; z-index: 2; display: flex; align-items: center; gap: 0.6rem; background: #fff; border-radius: 14px; box-shadow: 0 16px 36px -14px rgba(15, 23, 42, 0.35); pointer-events: none; user-select: none; animation: chip-float 5s ease-in-out infinite; }
+.chip b { font-variant-numeric: tabular-nums; }
+.chip small { color: var(--muted); font-size: 0.78rem; }
+.chip-score { left: -1.25rem; top: 68%; padding: 0.6rem 0.9rem 0.6rem 0.6rem; }
+.chip-score div { display: grid; line-height: 1.25; }
+.chip-score b { font-size: 1.15rem; }
+.chip-icon { display: grid; place-items: center; width: 38px; height: 38px; border-radius: 10px; background: #fef3c7; color: #d97706; font-size: 1.15rem; }
+.chip-status { right: -0.75rem; bottom: 0.5rem; padding: 0.55rem 0.85rem; gap: 0.4rem; font-size: 0.9rem; animation-delay: -2.5s; }
+.chip-status b { color: var(--normal); }
+.chip-dot { width: 9px; height: 9px; border-radius: 50%; background: var(--normal); box-shadow: 0 0 0 4px #dcfce7; }
+@keyframes chip-float { 50% { transform: translateY(-8px); } }
+@keyframes portrait-spin { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { .chip, .portrait-ring { animation: none; } .portrait-frame img { transition: none; } }
 
 /* ==== SECTION ==== */
 .section { padding: clamp(4rem, 9vw, 7rem) 0; }
@@ -162,7 +160,9 @@ html { scroll-behavior: smooth; scroll-padding-top: 72px; }
   .steps { grid-template-columns: 1fr; gap: 1.5rem; }
   .steps li { display: grid; grid-template-columns: 40px 1fr; column-gap: 1rem; }
   .steps span { grid-row: span 2; margin: 0; }
-  .recap { padding: 1rem; }
+  .portrait { width: min(100%, 320px); }
+  .chip-score { left: -0.5rem; }
+  .chip-status { right: -0.25rem; }
   .shift text { font-size: 19px; }
   .shift .shift-value text { font-size: 21px; }
   .gauge { max-width: 300px; }
