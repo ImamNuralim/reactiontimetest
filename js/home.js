@@ -27,6 +27,7 @@
     e.target.classList.add('in');
     reveal.unobserve(e.target);
     if (e.target.id === 'score') selectScore('Normal');
+    if (e.target.id === 'steps') startSteps();
   }), { threshold: 0.2 });
   document.querySelectorAll('.reveal').forEach((el) => reveal.observe(el));
 
@@ -66,6 +67,22 @@
       $('#recapDone').textContent = done;
       $('#recapRest').textContent = rest;
     }, 2600);
+  }
+
+  // ---------- CARA KERJA: langkah aktif bergiliran ----------
+  function startSteps() {
+    const items = [...document.querySelectorAll('#steps li')];
+    let i = 0;
+    const show = () => items.forEach((li, n) => li.classList.toggle('active', n === i));
+    if (reduced) { show(); return; }
+    setTimeout(() => {
+      show();
+      setInterval(() => {
+        if (document.hidden) return;
+        i = (i + 1) % items.length;
+        show();
+      }, 1800);
+    }, 1600);
   }
 
   // ---------- METERAN SKOR ----------

@@ -31,16 +31,19 @@
     <main>
       <!-- ===== HERO ===== -->
       <section class="hero">
+        <div class="hero-deco" aria-hidden="true">
+          <span class="hero-rings"></span>
+        </div>
         <div class="container hero-grid">
           <div>
-            <h1>Ukur kelelahan kerja dari kecepatan reaksi</h1>
+            <h1>Selamat datang di website pengetesan kelelahan</h1>
             <p class="lead">
-              Pekerja mengerjakan tes singkat di HP atau komputer. Admin langsung melihat
+              Ukur kelelahan kerja dari kecepatan reaksi. Pekerja mengerjakan tes singkat di HP atau komputer. Admin langsung melihat
               siapa yang reaksinya melambat dan perlu istirahat.
             </p>
             <div class="cta">
               <a href="/dashboard" class="btn btn-primary">Masuk ke dashboard</a>
-              <a href="#cara-kerja" class="btn btn-ghost">Lihat cara kerja</a>
+              <a href="#cara-kerja" class="btn btn-outline-light">Lihat cara kerja</a>
             </div>
           </div>
 
@@ -62,11 +65,31 @@
       </section>
 
       <!-- ===== FOKUS ===== -->
-      <section class="section" id="fokus">
+      <section class="section section-grid" id="fokus">
         <div class="container focus-grid">
-          <figure class="focus-photo reveal">
-            <img src="/img/pekerja-lelah.jpg" width="1100" height="1100" loading="lazy" alt="Pekerja berhelm kuning menopang pipi dengan tangan, tampak lelah" />
-            <span class="reticle" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+          <figure class="team reveal">
+            <div class="team-stage">
+            <span class="team-back" aria-hidden="true"></span>
+            <span class="team-dots" aria-hidden="true"></span>
+            <div class="team-row">
+              <div class="member">
+                <div class="member-photo"><img src="/img/tim-ihsan.jpg" width="623" height="910" loading="lazy" alt="Foto Ihsan, S.Tr.Kes." style="object-position: 50% 22%" /></div>
+                <strong>Ihsan, S.Tr.Kes.</strong>
+              </div>
+              <div class="member">
+                <div class="member-photo"><img src="/img/tim-sumardiyono.jpg" width="364" height="484" loading="lazy" alt="Foto Dr. Sumardiyono, S.KM., M.Kes." style="object-position: 50% 15%" /></div>
+                <strong>Dr. Sumardiyono, S.KM., M.Kes.</strong>
+              </div>
+              <div class="member">
+                <div class="member-photo"><img src="/img/tim-atjo.jpg" width="720" height="759" loading="lazy" alt="Foto Prof. Dr. Atjo Wahyu, S.KM., M.Kes." style="object-position: 50% 8%" /></div>
+                <strong>Prof. Dr. Atjo Wahyu, S.KM., M.Kes.</strong>
+              </div>
+            </div>
+            </div>
+            <figcaption class="team-caption">
+              <span><i class="ri-award-line"></i>Pencipta alat</span>
+              Ihsan, S.Tr.Kes., Dr. Sumardiyono, S.KM., M.Kes., dan Prof. Dr. Atjo Wahyu, S.KM., M.Kes.
+            </figcaption>
           </figure>
           <div>
             <h2 class="reveal">Lelah sering tidak terasa. Reaksi yang melambat bisa diukur.</h2>
@@ -113,14 +136,14 @@
       </section>
 
       <!-- ===== CARA KERJA ===== -->
-      <section class="section" id="cara-kerja">
+      <section class="section section-grid" id="cara-kerja">
         <div class="container">
           <div class="section-head reveal"><h2>Dari login sampai hasil, sekitar dua menit</h2></div>
-          <ol class="steps reveal">
-            <li><span>1</span><h3>Login</h3><p>Pekerja masuk dengan akun yang dibuat admin.</p></li>
-            <li><span>2</span><h3>Tunggu hijau</h3><p>Layar berwarna merah. Klik secepatnya saat berubah hijau.</p></li>
-            <li><span>3</span><h3>Ulangi 20 kali</h3><p>Lima percobaan pertama adalah latihan dan tidak dihitung.</p></li>
-            <li><span>4</span><h3>Lihat hasil</h3><p>Skor, kategori, dan saran langsung muncul dan tersimpan.</p></li>
+          <ol class="steps reveal" id="steps">
+            <li><span>1</span><i class="step-ic ri-login-circle-line" aria-hidden="true"></i><h3>Login</h3><p>Pekerja masuk dengan akun yang dibuat admin.</p></li>
+            <li><span>2</span><i class="step-ic step-light" aria-hidden="true"></i><h3>Tunggu hijau</h3><p>Layar berwarna merah. Klik secepatnya saat berubah hijau.</p></li>
+            <li><span>3</span><i class="step-ic ri-repeat-2-line" aria-hidden="true"></i><h3>Ulangi 20 kali</h3><p>Lima percobaan pertama adalah latihan dan tidak dihitung.</p></li>
+            <li><span>4</span><i class="step-ic ri-bar-chart-2-line" aria-hidden="true"></i><h3>Lihat hasil</h3><p>Skor, kategori, dan saran langsung muncul dan tersimpan.</p></li>
           </ol>
         </div>
       </section>
@@ -140,15 +163,11 @@
             <img src="/img/dashboard.jpg" width="2040" height="1275" loading="lazy" alt="Halaman ringkasan dashboard admin: total pekerja, grafik waktu reaksi harian, dan kondisi pekerja" />
             <figcaption>Tampilan dashboard admin dengan data contoh.</figcaption>
           </figure>
-        </div>
-      </section>
-
-      <!-- ===== PENUTUP ===== -->
-      <section class="section closing">
-        <div class="container reveal">
-          <h2>Mulai tes sebelum shift berikutnya</h2>
-          <p>Belum punya akun? Minta admin di tempat kerja Anda untuk membuatkannya.</p>
-          <a href="/dashboard" class="btn btn-primary">Masuk ke dashboard</a>
+          <div class="dash-cta reveal">
+            <h2>Mulai tes sebelum shift berikutnya</h2>
+            <p>Belum punya akun? Minta admin di tempat kerja Anda untuk membuatkannya.</p>
+            <a href="/dashboard" class="btn btn-light">Masuk ke dashboard</a>
+          </div>
         </div>
       </section>
     </main>
