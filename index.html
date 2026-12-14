@@ -44,33 +44,19 @@
             </div>
           </div>
 
-          <div class="eye" id="eye">
-            <svg viewBox="0 0 480 480" aria-hidden="true">
-              <defs><clipPath id="eyeClip"><path id="eyeShape" d="M92 240 Q240 92 388 240 Q240 372 92 240 Z" /></clipPath></defs>
-              <circle class="eye-bg" cx="240" cy="240" r="186" />
-              <circle class="eye-ripple" id="eyeRipple" cx="240" cy="240" r="186" />
-              <g id="eyeDial"></g>
-              <g clip-path="url(#eyeClip)">
-                <rect x="60" y="60" width="360" height="360" fill="#fff" />
-                <g id="eyeIris">
-                  <circle cx="240" cy="236" r="64" fill="#1d4ed8" />
-                  <circle cx="240" cy="236" r="55" fill="#3b82f6" />
-                  <g id="eyeFibers"></g>
-                  <circle id="eyePupil" cx="240" cy="236" r="26" fill="#0f172a" />
-                  <circle cx="261" cy="214" r="10" fill="#fff" />
-                  <circle cx="222" cy="256" r="4.5" fill="#fff" opacity="0.7" />
-                </g>
-                <path class="eye-shade" id="eyeShade" d="M92 240 Q240 92 388 240" />
-              </g>
-              <path class="eye-lower" id="eyeLower" d="M92 240 Q240 372 388 240" />
-              <path class="eye-upper" id="eyeUpper" d="M92 240 Q240 92 388 240" />
-              <path class="eye-crease" id="eyeCrease" d="M112 196 Q240 62 368 196" />
-              <g class="eye-frame" id="eyeFrame">
-                <path d="M62 138 V92 Q62 76 78 76 H124" /><path d="M356 76 H402 Q418 76 418 92 V138" />
-                <path d="M62 342 V388 Q62 404 78 404 H124" /><path d="M356 404 H402 Q418 404 418 388 V342" />
-              </g>
-            </svg>
-            <button type="button" id="eyeToggle" aria-label="Jeda animasi"><i class="ri-pause-line"></i></button>
+          <div class="recap" aria-hidden="true">
+            <div class="recap-head">
+              <div>
+                <strong>Hasil tes hari ini</strong>
+                <span>Shift pagi</span>
+              </div>
+              <span class="recap-live"><i></i>Langsung</span>
+            </div>
+            <div class="recap-stats">
+              <div><b id="recapDone">18</b><span>sudah tes</span></div>
+              <div><b id="recapRest">2</b><span>perlu istirahat</span></div>
+            </div>
+            <ul class="recap-list" id="recapList"></ul>
           </div>
         </div>
       </section>

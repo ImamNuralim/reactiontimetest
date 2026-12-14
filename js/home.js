@@ -30,98 +30,42 @@
   }), { threshold: 0.2 });
   document.querySelectorAll('.reveal').forEach((el) => reveal.observe(el));
 
-  // ---------- ILUSTRASI MATA ----------
-  const eye = $('#eye');
-  const ticks = (n, r1, r2, cy) => Array.from({ length: n }, (_, i) => {
-    const a = (i / n) * Math.PI * 2;
-    const p = (r) => [(240 + r * Math.cos(a)).toFixed(1), (cy + r * Math.sin(a)).toFixed(1)];
-    const [x1, y1] = p(r1);
-    const [x2, y2] = p(r2);
-    return `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}"/>`;
-  }).join('');
-  $('#eyeDial').innerHTML = ticks(72, 204, 212, 240);
-  $('#eyeFibers').innerHTML = ticks(28, 35, 48, 236);
-
-  const clamp = (v) => Math.min(Math.max(v, 0), 1);
-  const ease = (v) => { const t = clamp(v); return t * t * (3 - 2 * t); };
-  const LOOP = 9.5; // detik: fokus → mengantuk → tersadar → fokus
-  const WAKE = 6.6;
-
-  // Seberapa terbuka mata pada detik ke-t (1 = terbuka penuh)
-  function openness(t) {
-    const droop = 1 - 0.72 * ease((t - 2.2) / 3.6) + 0.1 * Math.sin(clamp((t - 4.2) / 1.4) * Math.PI);
-    const open = t < WAKE ? droop : 0.28 + 0.72 * ease((t - WAKE) / 0.22);
-    const blink = [1.3, 8.1].reduce((v, at) => v * (1 - Math.max(0, 1 - Math.abs(t - at) / 0.11)), 1);
-    return open * blink;
-  }
-
-  const gaze = { x: 0, y: 0, toX: 0, toY: 0, movedAt: -Infinity };
-  if (matchMedia('(hover: hover)').matches) {
-    addEventListener('pointermove', (e) => {
-      const box = eye.getBoundingClientRect();
-      const dx = e.clientX - (box.left + box.width / 2);
-      const dy = e.clientY - (box.top + box.height / 2);
-      const far = Math.max(Math.hypot(dx, dy), 220);
-      gaze.toX = (dx / far) * 46;
-      gaze.toY = (dy / far) * 22;
-      gaze.movedAt = performance.now();
-    }, { passive: true });
-  }
-
-  function drawEye(t, seconds) {
-    const open = openness(t);
-    const alert = clamp((open - 0.28) / 0.72);
-    const upper = `M92 240 Q240 ${240 + 40 - 188 * open} 388 240`;
-    const lowerY = 318 + 54 * open;
-    $('#eyeShape').setAttribute('d', `${upper} Q240 ${lowerY} 92 240 Z`);
-    $('#eyeUpper').setAttribute('d', upper);
-    $('#eyeShade').setAttribute('d', upper);
-    $('#eyeLower').setAttribute('d', `M92 240 Q240 ${lowerY} 388 240`);
-    $('#eyeCrease').setAttribute('d', `M112 196 Q240 ${112 - 50 * open} 368 196`);
-    $('#eyePupil').setAttribute('r', 31 - 6 * alert);
-    $('#eyeIris').setAttribute('transform', `translate(${gaze.x.toFixed(2)} ${(gaze.y + 16 * (1 - alert)).toFixed(2)})`);
-
-    // Bingkai melonggar saat mengantuk, mengunci saat tersadar. Kedipan tidak memengaruhinya.
-    const drowsy = t < WAKE ? ease((t - 2.2) / 3.6) : 1 - ease((t - WAKE) / 0.5);
-    $('#eyeFrame').style.transform = `scale(${1 + 0.1 * drowsy})`;
-    $('#eyeFrame').style.opacity = 1 - 0.65 * drowsy;
-    $('#eyeDial').style.transform = `rotate(${seconds * 4}deg)`;
-    const r = clamp((t - WAKE) / 1.1);
-    $('#eyeRipple').style.transform = `scale(${1 + 0.3 * r})`;
-    $('#eyeRipple').style.opacity = r > 0 && r < 1 ? 0.6 * (1 - r) : 0;
-  }
-
-  if (reduced) {
-    drawEye(0, 0);
-    $('#eyeToggle').hidden = true;
-  } else {
-    let paused = false;
-    let visible = true;
-    let seconds = 0;
-    let last = performance.now();
-    new IntersectionObserver(([e]) => { visible = e.isIntersecting; }).observe(eye);
-    $('#eyeToggle').addEventListener('click', (e) => {
-      paused = !paused;
-      e.currentTarget.firstElementChild.className = paused ? 'ri-play-line' : 'ri-pause-line';
-      e.currentTarget.setAttribute('aria-label', paused ? 'Lanjutkan animasi' : 'Jeda animasi');
-    });
-    const frame = (now) => {
-      const dt = Math.min((now - last) / 1000, 0.1);
-      last = now;
-      if (!paused && visible) {
-        seconds += dt;
-        if (now - gaze.movedAt > 2500) { // tanpa kursor: melirik pelan
-          gaze.toX = Math.sin(seconds * 0.7) * 22;
-          gaze.toY = Math.sin(seconds * 0.45) * 7;
-        }
-        const follow = 1 - Math.exp(-dt * 7);
-        gaze.x += (gaze.toX - gaze.x) * follow;
-        gaze.y += (gaze.toY - gaze.y) * follow;
-        drawEye(seconds % LOOP, seconds);
-      }
-      requestAnimationFrame(frame);
-    };
-    requestAnimationFrame(frame);
+  // ---------- KARTU REKAP (ilustrasi hero) ----------
+  const PEOPLE = [
+    ['Budi Santoso', 'Masa kerja 6 thn', 212], ['Siti Rahma', 'Masa kerja 2 thn', 198],
+    ['Agus Wijaya', 'Masa kerja 11 thn', 334], ['Dewi Lestari', 'Masa kerja 4 thn', 226],
+    ['Rudi Hartono', 'Masa kerja 8 thn', 487], ['Nina Putri', 'Masa kerja 1 thn', 205],
+    ['Eko Prasetyo', 'Masa kerja 3 thn', 231], ['Lina Marlina', 'Masa kerja 7 thn', 268],
+  ];
+  const kategoriOf = (ms) => (ms <= 240 ? 'Normal' : ms <= 410 ? 'Kelelahan Ringan' : ms <= 580 ? 'Kelelahan Sedang' : 'Kelelahan Berat');
+  const initials = (n) => n.split(' ').map((w) => w[0]).join('');
+  const rowHTML = ([name, masa, ms]) => {
+    const k = kategoriOf(ms);
+    return `<div class="av">${initials(name)}</div><div class="who"><strong>${name}</strong><span>${masa}</span></div>` +
+      `<span class="ms">${ms} ms</span><span class="tag" style="background:var(--${CATEGORIES[k].cls})">${k.replace('Kelelahan ', 'Lelah ')}</span>`;
+  };
+  const recapList = $('#recapList');
+  const SHOW = 4;
+  let next = SHOW;
+  let done = 18;
+  let rest = 2;
+  recapList.innerHTML = PEOPLE.slice(0, SHOW).map((p) => `<li>${rowHTML(p)}</li>`).join('');
+  if (!reduced) {
+    setInterval(() => {
+      if (document.hidden) return;
+      const p = PEOPLE[next % PEOPLE.length];
+      next++;
+      const li = document.createElement('li');
+      li.className = 'new';
+      li.innerHTML = rowHTML(p);
+      recapList.prepend(li);
+      recapList.lastElementChild.remove();
+      setTimeout(() => li.classList.remove('new'), 1600);
+      done = done >= 40 ? 18 : done + 1;
+      if (done === 18) rest = 2; else if (p[2] > 240) rest++;
+      $('#recapDone').textContent = done;
+      $('#recapRest').textContent = rest;
+    }, 2600);
   }
 
   // ---------- METERAN SKOR ----------
