@@ -67,16 +67,15 @@ html { scroll-behavior: smooth; scroll-padding-top: 72px; }
 /* ==== SECTION ==== */
 .section { padding: clamp(4rem, 9vw, 7rem) 0; }
 .section-alt { position: relative; isolation: isolate; overflow: hidden; background: linear-gradient(135deg, #3b82f6 0%, #60a5fa 100%); color: #fff; }
-/* Lingkaran konsentris di kiri (senada dengan meteran) dan jaring kotak tipis */
+/* Section biru (cara kerja): lingkaran konsentris di kiri dan jaring kotak tipis */
 .section-alt::before { content: ""; position: absolute; z-index: -1; width: 520px; height: 520px; left: -200px; bottom: -220px; border-radius: 50%; border: 1px solid rgba(255, 255, 255, 0.3); box-shadow: 0 0 0 60px rgba(255, 255, 255, 0.04), 0 0 0 61px rgba(255, 255, 255, 0.22), 0 0 0 120px rgba(255, 255, 255, 0.03), 0 0 0 121px rgba(255, 255, 255, 0.15); }
 .section-alt::after { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(rgba(255, 255, 255, 0.18) 1px, transparent 1px) 0 0 / 40px 40px, linear-gradient(90deg, rgba(255, 255, 255, 0.18) 1px, transparent 1px) 0 0 / 40px 40px; mask-image: radial-gradient(ellipse 75% 70% at 50% 45%, #000 30%, transparent 100%); -webkit-mask-image: radial-gradient(ellipse 75% 70% at 50% 45%, #000 30%, transparent 100%); }
 .section-alt .section-head p { color: #eff6ff; }
-.section-alt .score-tabs button { background: #fff; color: #334155; box-shadow: 0 10px 24px -18px rgba(15, 23, 42, 0.5); transition: background 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease; }
-.section-alt .score-tabs button span { color: var(--muted); }
-.section-alt .score-tabs button:hover { background: #f8fbff; transform: translateX(4px); box-shadow: 0 14px 28px -18px rgba(15, 23, 42, 0.55); }
-.section-alt .score-tabs button[aria-pressed="true"] { background: #fff; color: var(--ink); border-color: #fff; box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.55), 0 16px 32px -18px rgba(15, 23, 42, 0.6); }
-.section-alt .score-detail { background: #fff; border: 0; box-shadow: 0 20px 40px -24px rgba(15, 23, 42, 0.45); color: var(--ink); }
-.section-alt .gauge { border-color: transparent; box-shadow: 0 30px 60px -28px rgba(15, 23, 42, 0.5); }
+/* Cara kerja di atas biru: garis penghubung putih */
+.section-alt .steps li:not(:last-child)::before { background: rgba(255, 255, 255, 0.35); }
+.section-alt .steps li:not(:last-child)::after { background: #fff; }
+.section-alt .steps li { border-color: transparent; color: var(--ink); }
+.section-alt .steps li.active { border-color: #1d4ed8; }
 /* Jaring kotak tipis yang memudar ke pinggir */
 .section-grid { position: relative; isolation: isolate; }
 .section-grid::before { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(#e8edf5 1px, transparent 1px) 0 0 / 40px 40px, linear-gradient(90deg, #e8edf5 1px, transparent 1px) 0 0 / 40px 40px; mask-image: radial-gradient(ellipse 75% 70% at 50% 45%, #000 30%, transparent 100%); -webkit-mask-image: radial-gradient(ellipse 75% 70% at 50% 45%, #000 30%, transparent 100%); }
@@ -116,7 +115,7 @@ html { scroll-behavior: smooth; scroll-padding-top: 72px; }
 
 /* Skor */
 .score-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: clamp(2rem, 5vw, 4.5rem); align-items: center; }
-.gauge { max-width: 440px; width: 100%; margin: 0 auto; padding: 1.75rem 1.5rem 1.5rem; text-align: center; background: #fff; border: 1px solid #e3eaf5; border-radius: 22px; box-shadow: 0 24px 50px -30px rgba(29, 78, 216, 0.35); }
+.gauge { max-width: 440px; width: 100%; margin: 0 auto; padding: 1.75rem 1.5rem 1.5rem; text-align: center; background: #fff; border: 1px solid var(--line); border-radius: 22px; }
 .gauge svg { display: block; width: 100%; }
 .gauge path { fill: none; }
 #gaugeArcs path { stroke-width: 22; opacity: 0.22; transition: opacity 0.4s ease; }
@@ -127,12 +126,12 @@ html { scroll-behavior: smooth; scroll-padding-top: 72px; }
 .gauge-value { margin: 0.75rem 0 0; color: var(--muted); font-size: 1.1rem; }
 .gauge-value strong { font-size: 3.2rem; font-weight: 800; letter-spacing: -0.04em; line-height: 1.1; color: var(--ink); font-variant-numeric: tabular-nums; }
 .score-tabs { display: grid; gap: 0.4rem; }
-.score-tabs button { display: flex; align-items: center; gap: 0.8rem; width: 100%; padding: 0.85rem 1rem; border: 1px solid transparent; border-radius: 12px; background: transparent; font: inherit; font-weight: 600; color: #475569; text-align: left; cursor: pointer; }
-.score-tabs button:hover { background: rgba(255, 255, 255, 0.6); }
-.score-tabs button[aria-pressed="true"] { background: #fff; border-color: var(--line); color: var(--ink); box-shadow: var(--shadow); }
+.score-tabs button { display: flex; align-items: center; gap: 0.8rem; width: 100%; padding: 0.85rem 1rem; border: 1px solid var(--line); border-radius: 12px; background: #fff; transition: background 0.2s ease, transform 0.2s ease, border-color 0.2s ease; font: inherit; font-weight: 600; color: #475569; text-align: left; cursor: pointer; }
+.score-tabs button:hover { background: #f8fbff; border-color: #bfdbfe; transform: translateX(4px); }
+.score-tabs button[aria-pressed="true"] { background: #eff6ff; border-color: #2563eb; color: var(--ink); }
 .score-tabs i { width: 12px; height: 12px; border-radius: 4px; }
 .score-tabs span { margin-left: auto; font-weight: 500; font-size: 0.93rem; color: var(--muted); }
-.score-detail { min-height: 7.5rem; margin-top: 1.25rem; padding: 1rem 1.15rem; background: rgba(255, 255, 255, 0.7); border: 1px dashed #c7d6ee; border-radius: 14px; }
+.score-detail { min-height: 7.5rem; margin-top: 1.25rem; padding: 1rem 1.15rem; background: #fff; border: 1px solid var(--line); border-radius: 14px; }
 .score-detail p { margin: 0 0 0.5rem; color: #475569; }
 .score-detail strong { color: var(--ink); }
 
