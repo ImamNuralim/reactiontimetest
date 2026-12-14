@@ -30,6 +30,44 @@
   }), { threshold: 0.2 });
   document.querySelectorAll('.reveal').forEach((el) => reveal.observe(el));
 
+  // ---------- KARTU REKAP (ilustrasi hero) ----------
+  const PEOPLE = [
+    ['Budi Santoso', 'Masa kerja 6 thn', 212], ['Siti Rahma', 'Masa kerja 2 thn', 198],
+    ['Agus Wijaya', 'Masa kerja 11 thn', 334], ['Dewi Lestari', 'Masa kerja 4 thn', 226],
+    ['Rudi Hartono', 'Masa kerja 8 thn', 487], ['Nina Putri', 'Masa kerja 1 thn', 205],
+    ['Eko Prasetyo', 'Masa kerja 3 thn', 231], ['Lina Marlina', 'Masa kerja 7 thn', 268],
+  ];
+  const kategoriOf = (ms) => (ms <= 240 ? 'Normal' : ms <= 410 ? 'Kelelahan Ringan' : ms <= 580 ? 'Kelelahan Sedang' : 'Kelelahan Berat');
+  const initials = (n) => n.split(' ').map((w) => w[0]).join('');
+  const rowHTML = ([name, masa, ms]) => {
+    const k = kategoriOf(ms);
+    return `<div class="av">${initials(name)}</div><div class="who"><strong>${name}</strong><span>${masa}</span></div>` +
+      `<span class="ms">${ms} ms</span><span class="tag" style="background:var(--${CATEGORIES[k].cls})">${k.replace('Kelelahan ', 'Lelah ')}</span>`;
+  };
+  const recapList = $('#recapList');
+  const SHOW = 4;
+  let next = SHOW;
+  let done = 18;
+  let rest = 2;
+  recapList.innerHTML = PEOPLE.slice(0, SHOW).map((p) => `<li>${rowHTML(p)}</li>`).join('');
+  if (!reduced) {
+    setInterval(() => {
+      if (document.hidden) return;
+      const p = PEOPLE[next % PEOPLE.length];
+      next++;
+      const li = document.createElement('li');
+      li.className = 'new';
+      li.innerHTML = rowHTML(p);
+      recapList.prepend(li);
+      recapList.lastElementChild.remove();
+      setTimeout(() => li.classList.remove('new'), 1600);
+      done = done >= 40 ? 18 : done + 1;
+      if (done === 18) rest = 2; else if (p[2] > 240) rest++;
+      $('#recapDone').textContent = done;
+      $('#recapRest').textContent = rest;
+    }, 2600);
+  }
+
   // ---------- METERAN SKOR ----------
   const RANGE = [150, 700];
   const SCORES = [['Normal', 150, 240, 210], ['Kelelahan Ringan', 240, 410, 325], ['Kelelahan Sedang', 410, 580, 495], ['Kelelahan Berat', 580, 700, 640]];
